@@ -38,7 +38,7 @@ const mainVerticals = [
   {
     icon: Factory,
     title: "Industrial Sales",
-    text: "Buy, Sell, or Lease Industrial Properties, Factories, Plots, and Warehouses in Noida, Greater Noida ,Yamuna Expressway and  Gurugram .",
+    text: "Buy, Sell, or Lease Industrial Properties, Factories, Plots, and Warehouses in Greater Noida , Noida, Yamuna Expressway and  Gurugram .",
   },
   {
     icon: Building2,

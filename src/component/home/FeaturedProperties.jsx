@@ -57,7 +57,7 @@ function Card({ property, index, reduce }) {
   ].filter(Boolean);
 
   return  (
-    <motion.li
+      <motion.li
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -66,83 +66,49 @@ function Card({ property, index, reduce }) {
     >
       <Link
         href={`/properties/${property.id}`}
-        className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-[#000000]/10 bg-[#faf9f6] p-2.5 transition duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_18px_40px_-18px_rgba(26,42,34,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D4AF37]"
+        className="group block overflow-hidden rounded-[22px] border border-[#000000]/10 bg-[#faf9f6] p-2 transition duration-500 hover:-translate-y-1.5 hover:border-[#D4AF37] hover:shadow-[0_24px_50px_-20px_rgba(0,0,0,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#D4AF37]"
       >
-        {/* Image */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#f3f0E8]">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#000000]">
           {image ? (
             <img
               src={image}
               alt={property.title}
               loading="lazy"
-              className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
             />
           ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#52685B]">
-              <ImageOff size={26} strokeWidth={1.4} />
-              <span className="text-xs">No image</span>
+            <div className="flex h-full w-full items-center justify-center text-[#FAF9F6]/40">
+              <ImageOff size={30} strokeWidth={1.4} />
             </div>
           )}
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#000000]/55 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-          {/* {property.type && (
-            <span
-              className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs capitalize shadow-sm ${
-                TYPE_BADGE[property.type] || TYPE_BADGE.rent
-              }`}
-            >
-              For {property.type}
-            </span>
-          )} */}
-
-          {property.images?.length > 1 && (
-            <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-[#000000]/65 px-2.5 py-1 text-[11px] text-[#faf9f6] backdrop-blur">
-              <Camera size={12} aria-hidden="true" />
-              {property.images.length}
-            </span>
-          )}
-        </div>
-
-        {/* Body */}
-        <div className="flex flex-1 flex-col px-3.5 pb-3 pt-5">
-          <h3
-            className={`${marcellus.className} line-clamp-1 text-[32px] leading-snug text-[#000000] text-bold`}
+          <span
+            aria-hidden="true"
+            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#000000] transition duration-300 group-hover:bg-gradient-to-br group-hover:from-[#D4AF37] group-hover:to-[#F5D77A]"
           >
-            {property.title}
-          </h3>
+            <ArrowUpRight
+              size={18}
+              className="transition-transform duration-300 group-hover:rotate-45"
+            />
+          </span>
 
-          <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#52685B]">
-            <MapPin size={14} className="shrink-0 text-[#B8902F]" aria-hidden="true" />
-            <span className="line-clamp-1">
-              {[property.location, property.city].filter(Boolean).join(', ')}
-            </span>
-          </p>
-
-          {stats.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-[#52685B]/15 pt-4 text-[13px] text-[#52685B]">
-              {stats.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-1.5">
-                  <Icon size={15} strokeWidth={1.5} aria-hidden="true" />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="mt-auto flex items-end justify-between pt-5">
-            <p className={`${marcellus.className} text-2xl leading-none text-[#000000]`}>
-              {formatPrice(property.price)}
-              {property.type === 'rent' && (
-                <span className="ml-1 font-sans text-sm text-[#52685B]">/mo</span>
-              )}
-            </p>
-            <span
-              aria-hidden="true"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#000000] text-[#F5D77A] transition duration-300 group-hover:bg-gradient-to-br group-hover:from-[#F5D77A] group-hover:to-[#B8902F] group-hover:text-[#000000]"
+          <div className="absolute inset-x-0 bottom-0 p-5 text-center">
+            <h3
+              className={`${marcellus.className} line-clamp-2 text-[26px] leading-tight text-white`}
             >
-              <ArrowUpRight size={17} />
-            </span>
+              {property.title}
+            </h3>
+
+            {property.builder_name && (
+              <>
+                <span className="mx-auto my-3 block h-px w-10 bg-[#D4AF37] transition-all duration-500 group-hover:w-24" />
+                <p className="truncate text-xs uppercase tracking-[0.25em] text-[#F5D77A]">
+                By  {property.builder_name}
+                </p>
+              </>
+            )}
           </div>
         </div>
       </Link>

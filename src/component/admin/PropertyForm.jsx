@@ -34,6 +34,7 @@ export const EMPTY_PROPERTY_FORM = {
   bedrooms: '', bathrooms: '', balcony: '', total_floors: '', age_of_property: '',
   furnishing: '', transaction_type: '', parking: '', facing: '', construction_type: '',
   property_highlights: [], amenities: [], images: [],
+  builder_name: '',
 };
 
 /* Property object from DB/API -> form state */
@@ -361,12 +362,22 @@ export default function PropertyForm({
             <Item span required label="Property title" error={errors.title}>
               <Field placeholder="e.g. 3 BHK apartment in Kaveri City Center" value={form.title} onChange={set('title')} error={errors.title} />
             </Item>
+                        <Item span label="Builder name" hint="Optional" htmlFor="builder_name">
+  <Field
+    id="builder_name"
+    maxLength={150}
+    placeholder="e.g. DLF, Godrej Properties"
+    value={form.builder_name}
+    onChange={set('builder_name')}
+  />
+</Item>
             <Item span label="Description" hint={`${form.description.length}/${descMax}`}>
               <Field as="textarea" maxLength={descMax} placeholder="Describe the layout, surroundings and what makes this property special." value={form.description} onChange={set('description')} />
             </Item>
             <Item required label="Price (₹)" error={errors.price} hint={inr(form.price)}>
               <Field type="number" inputMode="numeric" min="0" placeholder="5000000" value={form.price} onChange={set('price')} error={errors.price} />
             </Item>
+
             <Item label="Availability">{select('status', opts?.status, '')}</Item>
             <Item span label="Listing type">
               <Segmented label="Listing type" value={form.type} onChange={(v) => update('type', v)}

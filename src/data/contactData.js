@@ -38,7 +38,7 @@ export const contactMethods = [
     id: "visit",
     icon: "MapPin",
     label: "Visit Us",
-    value: "FF01,FF02 Kaveri City Center,Delta 1.Greater Noida,Gautam Buddha Nagar,UP 201306",
+    value: "FF01,FF02,F115,F155 Kaveri City Center,Delta 1.Greater Noida,Gautam Buddha Nagar,UP 201306",
     note: "Please call before visiting",
     href: "#offices",
   },

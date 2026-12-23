@@ -10,6 +10,8 @@ export function buildPropertyQuery(searchParams) {
 
   const type = get('type').toLowerCase();
   if (['buy', 'sell', 'rent'].includes(type)) where.type = type;
+    const builder = get('builder').trim();
+  if (builder) where.builder_name = { [Op.like]: `%${builder}%` };
 
   if (get('city')) where.city = get('city');
   if (get('property_type')) where.property_type = get('property_type').toLowerCase();

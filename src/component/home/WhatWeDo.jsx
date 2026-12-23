@@ -33,12 +33,12 @@ const mainVerticals = [
   {
     icon: Home,
     title: "Residential Properties",
-    text: "Buy, Sell, or Rent Residential Properties in Noida, Greater Noida, Yamuna Expressway and along the Gurugram .",
+    text: "Buy, Sell, or Rent Residential Properties in  Greater Noida, Noida, Yamuna Expressway and  Gurugram .",
   },
   {
     icon: Factory,
     title: "Industrial Sales",
-    text: "Buy, Sell, or Lease Industrial Properties, Factories, Plots, and Warehouses in Noida, Greater Noida ,Yamuna Expressway and along the Gurugram .",
+    text: "Buy, Sell, or Lease Industrial Properties, Factories, Plots, and Warehouses in Noida, Greater Noida ,Yamuna Expressway and  Gurugram .",
   },
   {
     icon: Building2,
@@ -75,7 +75,7 @@ const supportServices = [
   {
     icon: BriefcaseBusiness,
     title: "Corporate Solutions",
-    text: "A Dedicated Team for Leading Industries, Covering Land, New Buildings, Approvals, and Staff Accommodation.",
+    text: "A dedicated team serving leading industries with comprehensive real estate solutions, including land acquisition and staff accommodation.",
   },
 ];
 

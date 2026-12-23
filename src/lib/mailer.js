@@ -150,7 +150,7 @@ export async function sendContactEnquiryEmail({ enquiry }) {
               font-size: 14px;
               font-weight: 600;
             ">
-              ${name}
+              ${esc(name)}
             </td>
           </tr>
 
@@ -168,7 +168,7 @@ export async function sendContactEnquiryEmail({ enquiry }) {
               color: #000000;
               font-size: 14px;
             ">
-              ${phone}
+              ${esc(phone)}
             </td>
           </tr>
 
@@ -189,7 +189,7 @@ export async function sendContactEnquiryEmail({ enquiry }) {
               color: #000000;
               font-size: 14px;
             ">
-              ${email}
+              ${esc(email)}
             </td>
           </tr>
           `
@@ -213,7 +213,7 @@ export async function sendContactEnquiryEmail({ enquiry }) {
               color: #000000;
               font-size: 14px;
             ">
-              ${enquiryType}
+              ${esc(enquiryType)}
             </td>
           </tr>
           `
@@ -236,7 +236,7 @@ export async function sendContactEnquiryEmail({ enquiry }) {
               font-size: 14px;
               line-height: 1.6;
             ">
-              ${message}
+              ${esc(message)}
             </td>
           </tr>
 
@@ -338,6 +338,7 @@ export async function sendSellPropertyEmail({ form }) {
         ${section("Basic Information")}
         <table style="width:100%;border-collapse:collapse;">
           ${row("Title", f.title)}
+           ${row("Builder name", f.builder_name)}
           ${row("Property type", f.property_type)}
           ${row("Expected price", priceText)}
           ${row("Description", f.description)}

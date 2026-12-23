@@ -64,7 +64,7 @@ const contact = [
 
   {
     icon: FiMapPin,
-    text: "FF01,FF02 Kaveri City Center,Delta 1.Greater Noida,Gautam Buddha Nagar,UP 201306",
+    text: "FF01,FF02,F115,F155 Kaveri City Center,Delta 1.Greater Noida,Gautam Buddha Nagar,UP 201306",
   },
 ];
 

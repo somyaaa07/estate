@@ -116,6 +116,14 @@ export function sanitizePropertyInput(body, { partial = false } = {}) {
     if (!partial || has(k)) data[k] = typeof body[k] === 'string' ? body[k].trim() : body[k];
   }
 
+    if (!partial || has('builder_name')) {
+    const name = typeof body.builder_name === 'string' ? body.builder_name.trim() : '';
+    if (name.length > 150) {
+      return { error: 'Builder name must be 150 characters or less' };
+    }
+    data.builder_name = name || null;
+  }
+
   if (!partial || has('price')) data.price = body.price;
   if (!partial || has('area')) {
     data.area = body.area === '' || body.area == null ? null : body.area;

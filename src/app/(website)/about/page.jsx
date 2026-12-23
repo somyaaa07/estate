@@ -75,7 +75,7 @@ const BUSINESS = {
   phoneTel: "+919999300301",
   email: "bringo.realstates@gmail.com",
   addressLines: [
-    "FF01, FF02 Kaveri City Center, Delta 1,",
+    "FF01, FF02 , F115 , F155 Kaveri City Center, Delta 1,",
     "Greater Noida, Gautam Buddha Nagar,",
     "Uttar Pradesh 201306",
   ],
@@ -152,7 +152,7 @@ const reasons = [
     icon: MapPinned,
     number: "01",
     title: "Local Expertise",
-    text: "Focused on Noida, Greater Noida, Gurugram and the Yamuna Expressway.",
+    text: "Focused on Greater Noida, Noida , Yamuna Expressway and the Gurugram .",
   },
   {
     icon: ShieldCheck,
@@ -464,7 +464,7 @@ Today, we are a team of 20+ people, helping clients find the right property thro
               <div>
                 <p className="text-sm">Local Market Knowledge</p>
                 <p className="mt-1 text-xs text-[#FAF9F6]/60">
-                  Noida & Greater Noida focused
+                  Greater Noida & Noida focused
                 </p>
               </div>
             </div>

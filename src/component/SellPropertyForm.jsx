@@ -65,6 +65,7 @@ const EMPTY_FORM = {
   phone: "",
   email: "",
   title: "",
+  builder_name: "",
   description: "",
   price: "",
   property_type: "apartment",
@@ -628,6 +629,11 @@ function Preview({ form }) {
         >
           {form.title || "Your property title"}
         </p>
+        {form.builder_name && (
+          <p className="truncate text-xs text-[#5F5F5F]">
+            By {form.builder_name}
+          </p>
+        )}
         {(form.city || specs.length > 0) && (
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-[#5F5F5F]">
             {form.city && (
@@ -1179,6 +1185,21 @@ export default function SellPropertyForm() {
                         value={form.title}
                         onChange={set("title")}
                         error={errors.title}
+                        enterKeyHint="next"
+                      />
+                    </Item>
+                    <Item
+                      span
+                      label="Builder name"
+                      hint="Optional"
+                      htmlFor="builder_name"
+                    >
+                      <Field
+                        id="builder_name"
+                        maxLength={150}
+                        placeholder="e.g. DLF, Godrej Properties"
+                        value={form.builder_name}
+                        onChange={set("builder_name")}
                         enterKeyHint="next"
                       />
                     </Item>

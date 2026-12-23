@@ -60,6 +60,8 @@ const NEW_PROPERTY_COLUMNS = {
   parking:             { type: DataTypes.STRING(30), allowNull: true },
   facing:              { type: DataTypes.STRING(30), allowNull: true },
   construction_type:   { type: DataTypes.STRING(40), allowNull: true },
+    builder_name:        { type: DataTypes.STRING(150), allowNull: true }, // new
+
 };
 
 async function migrateProperties() {

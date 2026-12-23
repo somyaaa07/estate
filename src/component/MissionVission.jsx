@@ -15,7 +15,7 @@ export const defaultContent = {
     "Our team of real estate experts, designers and strategists work together to create exceptional spaces that enrich lives and communities.",
   image: "/image/cta.webp",
   imageAlt: "Dining area with large windows and indoor plants",
-  vision: "To create sustainable and future-ready communities.",
+  vision: "To build an innovative and customer-driven real estate ecosystem, driven by Customer Excellence, built on Trust and focused on creating sustainable.",
   mission:
     "Property deals mean heavy paperwork and unclear charges. Bringo changes that with transparent steps, upfront costs, and certified experts who keep every document legally sound",
 };

@@ -33,8 +33,9 @@ const Property = sequelize.define('Property', {
   area:          { type: DataTypes.DECIMAL(10, 2) },
   bedrooms:      { type: DataTypes.INTEGER },
   bathrooms:     { type: DataTypes.INTEGER },
-  user_id:       { type: DataTypes.INTEGER },        
-  contact_email: { type: DataTypes.STRING(100) },   
+  builder_name:  { type: DataTypes.STRING(150), allowNull: true },
+  user_id:       { type: DataTypes.INTEGER },
+  contact_email: { type: DataTypes.STRING(100) },
 
 
 
